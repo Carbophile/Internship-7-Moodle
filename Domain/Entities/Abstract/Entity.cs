@@ -2,10 +2,6 @@ namespace Domain.Entities.Abstract;
 
 public abstract class Entity
 {
-    public Guid Id { get; private init; }
-    public DateTime CreatedOn { get; private init; }
-    public DateTime LastModified { get; private set; }
-
     protected Entity()
     {
         Id = Guid.NewGuid();
@@ -13,5 +9,12 @@ public abstract class Entity
         LastModified = CreatedOn;
     }
 
-    protected void UpdateLastModified() => LastModified = DateTime.UtcNow;
+    public Guid Id { get; private init; }
+    public DateTime CreatedOn { get; }
+    public DateTime LastModified { get; private set; }
+
+    protected void UpdateLastModified()
+    {
+        LastModified = DateTime.UtcNow;
+    }
 }
