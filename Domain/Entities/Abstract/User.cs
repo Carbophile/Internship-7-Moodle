@@ -7,6 +7,15 @@ public abstract class User : Entity
     public const int MaxNameLength = 255;
     public const int MaxEmailLength = 255;
     public const int MaxPasswordLength = 255;
+    public const int MinPasswordLength = 8;
+
+    protected User(string firstName, string lastName, string email, string password)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+        Password = password;
+    }
 
     public string FirstName
     {
@@ -43,7 +52,7 @@ public abstract class User : Entity
         get;
         set
         {
-            Validations.IsValidString(value, MaxPasswordLength);
+            Validations.IsValidPassword(value, MaxPasswordLength, MinPasswordLength);
             field = value;
         }
     }

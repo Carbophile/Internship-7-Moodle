@@ -5,9 +5,9 @@ namespace Domain.Utilities;
 
 internal static class Validations
 {
-    internal static void IsValidString(string value, int maxLength)
+    internal static void IsValidString(string value, int maxLength, int minLength = 0)
     {
-        if (string.IsNullOrWhiteSpace(value) || value.Length > maxLength)
+        if (string.IsNullOrWhiteSpace(value) || value.Length > maxLength || value.Length < minLength)
             throw new DomainValidationException("String does not conform to length requirements");
     }
 
@@ -27,5 +27,13 @@ internal static class Validations
         {
             throw new DomainValidationException("Email address is not valid");
         }
+    }
+
+    internal static void IsValidPassword(string value, int maxLength, int mingLength)
+    {
+        IsValidString(value, maxLength, mingLength);
+
+        if (!value.Any(char.IsUpper) || !value.Any(char.IsLower) || !value.Any(char.IsDigit))
+            throw new DomainValidationException("Password is not valid");
     }
 }
