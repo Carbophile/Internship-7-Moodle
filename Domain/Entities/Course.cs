@@ -7,6 +7,7 @@ public class Course : Entity
 {
     public const int MaxNameLength = 255;
     public const int MaxDescriptionLength = 255;
+
     public readonly ICollection<Material> Material = new List<Material>();
     public readonly ICollection<Notification> Notifications = new List<Notification>();
 
