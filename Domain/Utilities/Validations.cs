@@ -5,15 +5,15 @@ namespace Domain.Utilities;
 
 internal static class Validations
 {
-    internal static void IsValidString(string value, int maxLength, int minLength = 0)
+    internal static void ValidateString(string value, int maxLength, int minLength = 0)
     {
         if (string.IsNullOrWhiteSpace(value) || value.Length > maxLength || value.Length < minLength)
             throw new DomainValidationException("String does not conform to length requirements");
     }
 
-    internal static void IsValidEmail(string value, int maxLength)
+    internal static void ValidateEmail(string value, int maxLength)
     {
-        IsValidString(value, maxLength);
+        ValidateString(value, maxLength);
 
         try
         {
@@ -29,17 +29,17 @@ internal static class Validations
         }
     }
 
-    internal static void IsValidPassword(string value, int maxLength, int mingLength)
+    internal static void ValidatePassword(string value, int maxLength, int mingLength)
     {
-        IsValidString(value, maxLength, mingLength);
+        ValidateString(value, maxLength, mingLength);
 
         if (!value.Any(char.IsUpper) || !value.Any(char.IsLower) || !value.Any(char.IsDigit))
             throw new DomainValidationException("Password is not valid");
     }
 
-    internal static void IsValidUrl(string value, int maxLength)
+    internal static void ValidateUrl(string value, int maxLength)
     {
-        IsValidString(value, maxLength);
+        ValidateString(value, maxLength);
 
         if (!Uri.TryCreate(value, UriKind.Absolute, out var uriResult))
             throw new DomainValidationException("Url is not valid");

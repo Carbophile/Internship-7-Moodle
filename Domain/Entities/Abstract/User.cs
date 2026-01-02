@@ -22,7 +22,7 @@ public abstract class User : Entity
         get;
         set
         {
-            Validations.IsValidString(value, MaxNameLength);
+            Validations.ValidateString(value, MaxNameLength);
             field = value;
         }
     }
@@ -32,7 +32,7 @@ public abstract class User : Entity
         get;
         set
         {
-            Validations.IsValidString(value, MaxNameLength);
+            Validations.ValidateString(value, MaxNameLength);
             field = value;
         }
     }
@@ -42,7 +42,7 @@ public abstract class User : Entity
         get;
         set
         {
-            Validations.IsValidEmail(value, MaxEmailLength);
+            Validations.ValidateEmail(value, MaxEmailLength);
             field = value;
         }
     }
@@ -52,7 +52,7 @@ public abstract class User : Entity
         get;
         set
         {
-            Validations.IsValidPassword(value, MaxPasswordLength, MinPasswordLength);
+            Validations.ValidatePassword(value, MaxPasswordLength, MinPasswordLength);
             field = value;
         }
     }

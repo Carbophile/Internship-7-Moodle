@@ -19,7 +19,7 @@ public class Notification
         get;
         set
         {
-            Validations.IsValidString(value, MaxTitleLength);
+            Validations.ValidateString(value, MaxTitleLength);
             field = value;
         }
     }
@@ -29,7 +29,7 @@ public class Notification
         get;
         set
         {
-            Validations.IsValidString(value, MaxDescriptionLength);
+            Validations.ValidateString(value, MaxDescriptionLength);
             field = value;
         }
     }

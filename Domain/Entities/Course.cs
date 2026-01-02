@@ -25,7 +25,7 @@ public class Course : Entity
         get;
         set
         {
-            Validations.IsValidString(value, MaxNameLength);
+            Validations.ValidateString(value, MaxNameLength);
             field = value;
         }
     }
@@ -35,7 +35,7 @@ public class Course : Entity
         get;
         set
         {
-            Validations.IsValidString(value, MaxDescriptionLength);
+            Validations.ValidateString(value, MaxDescriptionLength);
             field = value;
         }
     }

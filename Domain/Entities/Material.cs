@@ -19,7 +19,7 @@ public class Material
         get;
         set
         {
-            Validations.IsValidString(value, MaxNameLength);
+            Validations.ValidateString(value, MaxNameLength);
             field = value;
         }
     }
@@ -29,7 +29,7 @@ public class Material
         get;
         set
         {
-            Validations.IsValidUrl(value, MaxUrlLength);
+            Validations.ValidateUrl(value, MaxUrlLength);
             field = value;
         }
     }
