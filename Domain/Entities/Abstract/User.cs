@@ -9,6 +9,10 @@ public abstract class User : Entity
     public const int MaxPasswordLength = 255;
     public const int MinPasswordLength = 8;
 
+    public readonly ICollection<Message> ReceivedMessages = new List<Message>();
+
+    public readonly ICollection<Message> SentMessages = new List<Message>();
+
     protected User(string firstName, string lastName, string email, string password)
     {
         FirstName = firstName;

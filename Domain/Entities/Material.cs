@@ -1,8 +1,9 @@
+using Domain.Entities.Abstract;
 using Domain.Utilities;
 
 namespace Domain.Entities;
 
-public class Material
+public class Material : Entity
 {
     public const int MaxNameLength = 255;
     public const int MaxUrlLength = 255;

@@ -1,8 +1,9 @@
+using Domain.Entities.Abstract;
 using Domain.Utilities;
 
 namespace Domain.Entities;
 
-public class Notification
+public class Notification : Entity
 {
     public const int MaxTitleLength = 255;
     public const int MaxDescriptionLength = 255;
