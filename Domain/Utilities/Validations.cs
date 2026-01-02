@@ -36,4 +36,15 @@ internal static class Validations
         if (!value.Any(char.IsUpper) || !value.Any(char.IsLower) || !value.Any(char.IsDigit))
             throw new DomainValidationException("Password is not valid");
     }
+
+    internal static void IsValidUrl(string value, int maxLength)
+    {
+        IsValidString(value, maxLength);
+
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var uriResult))
+            throw new DomainValidationException("Url is not valid");
+
+        if (!(uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps))
+            throw new DomainValidationException("Url is not valid");
+    }
 }
