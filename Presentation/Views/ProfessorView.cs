@@ -5,10 +5,10 @@ namespace Presentation.Views;
 
 public class ProfessorView
 {
-    private readonly ICourseService _courseService;
-    private readonly IUserService _userService;
     private readonly ChatView _chatView;
+    private readonly ICourseService _courseService;
     private readonly Session _session;
+    private readonly IUserService _userService;
 
     public ProfessorView(ICourseService courseService, IUserService userService, ChatView chatView, Session session)
     {
@@ -23,15 +23,15 @@ public class ProfessorView
         while (_session.IsLoggedIn)
         {
             var options = new List<string> { "My Courses", "Course Management", "Private Chat", "Logout" };
-            int choice = MenuHandler.ShowMenu($"Professor Dashboard - {_session.CurrentUser!.FirstName}", options);
+            var choice = MenuHandler.ShowMenu($"Professor Dashboard - {_session.CurrentUser!.FirstName}", options);
 
             switch (choice)
             {
                 case 0:
-                    await ShowMyCoursesAsync(false); 
+                    await ShowMyCoursesAsync(false);
                     break;
                 case 1:
-                    await ShowMyCoursesAsync(true); 
+                    await ShowMyCoursesAsync(true);
                     break;
                 case 2:
                     await _chatView.ShowMenuAsync();
@@ -67,7 +67,7 @@ public class ProfessorView
             var options = courses.Select(c => c.Title).ToList();
             options.Add("Back");
 
-            int choice = MenuHandler.ShowMenu(isManagement ? "Course Management" : "My Courses", options);
+            var choice = MenuHandler.ShowMenu(isManagement ? "Course Management" : "My Courses", options);
             if (choice == -1 || choice == options.Count - 1) return;
 
             if (isManagement)
@@ -85,24 +85,18 @@ public class ProfessorView
         var course = result.Data!;
         Console.Clear();
         Console.WriteLine($"Course: {course.Title}");
-        
+
         Console.WriteLine("\nSTUDENTS (Alphabetical):");
-        foreach(var s in course.Students.OrderBy(st => st.LastName).ThenBy(st => st.FirstName))
-        {
+        foreach (var s in course.Students.OrderBy(st => st.LastName).ThenBy(st => st.FirstName))
             Console.WriteLine($"- {s.LastName}, {s.FirstName} ({s.Email})");
-        }
 
         Console.WriteLine("\nNOTIFICATIONS (Chronological):");
-        foreach(var n in course.Notifications.OrderByDescending(n => n.CreatedAt))
-        {
+        foreach (var n in course.Notifications.OrderByDescending(n => n.CreatedAt))
             Console.WriteLine($"[{n.CreatedAt}] {n.Title}");
-        }
 
         Console.WriteLine("\nMATERIALS (Chronological):");
-        foreach(var m in course.Materials.OrderByDescending(m => m.CreatedAt))
-        {
+        foreach (var m in course.Materials.OrderByDescending(m => m.CreatedAt))
             Console.WriteLine($"[{m.CreatedAt}] {m.Name}");
-        }
 
         Console.WriteLine("\nPress any key to go back...");
         Console.ReadKey();
@@ -113,7 +107,7 @@ public class ProfessorView
         while (true)
         {
             var options = new List<string> { "Add Student", "Post Notification", "Add Material", "Back" };
-            int choice = MenuHandler.ShowMenu("Manage Course", options);
+            var choice = MenuHandler.ShowMenu("Manage Course", options);
 
             switch (choice)
             {
@@ -145,7 +139,7 @@ public class ProfessorView
         var options = students.Select(s => $"{s.FirstName} {s.LastName} ({s.Email})").ToList();
         options.Add("Back");
 
-        int choice = MenuHandler.ShowMenu("Select Student to Add", options);
+        var choice = MenuHandler.ShowMenu("Select Student to Add", options);
         if (choice == -1 || choice == options.Count - 1) return;
 
         var result = await _courseService.AddStudentToCourseAsync(courseId, students[choice].Id);
@@ -159,8 +153,8 @@ public class ProfessorView
     private async Task PostNotificationAsync(Guid courseId)
     {
         Console.Clear();
-        string title = InputReader.ReadString("Title");
-        string text = InputReader.ReadString("Text");
+        var title = InputReader.ReadString("Title");
+        var text = InputReader.ReadString("Text");
 
         var result = await _courseService.CreateNotificationAsync(courseId, title, text, _session.CurrentUser!.Id);
         if (result.Succeeded)
@@ -173,9 +167,9 @@ public class ProfessorView
     private async Task AddMaterialAsync(Guid courseId)
     {
         Console.Clear();
-        string name = InputReader.ReadString("Material Name");
-        string url = InputReader.ReadString("URL", 
-            s => Uri.TryCreate(s, UriKind.Absolute, out _), 
+        var name = InputReader.ReadString("Material Name");
+        var url = InputReader.ReadString("URL",
+            s => Uri.TryCreate(s, UriKind.Absolute, out _),
             "Invalid URL format.");
 
         var result = await _courseService.CreateMaterialAsync(courseId, name, url, _session.CurrentUser!.Id);

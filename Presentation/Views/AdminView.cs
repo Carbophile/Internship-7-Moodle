@@ -1,17 +1,17 @@
+using System.Text.RegularExpressions;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using Presentation.Core;
-using System.Text.RegularExpressions;
 
 namespace Presentation.Views;
 
 public class AdminView
 {
-    private readonly IUserService _userService;
-    private readonly IStatisticsService _statisticsService;
     private readonly ChatView _chatView;
     private readonly Session _session;
+    private readonly IStatisticsService _statisticsService;
+    private readonly IUserService _userService;
 
     public AdminView(IUserService userService, IStatisticsService statisticsService, ChatView chatView, Session session)
     {
@@ -26,7 +26,7 @@ public class AdminView
         while (_session.IsLoggedIn)
         {
             var options = new List<string> { "User Management", "Statistics", "Private Chat", "Logout" };
-            int choice = MenuHandler.ShowMenu($"Admin Dashboard - {_session.CurrentUser!.FirstName}", options);
+            var choice = MenuHandler.ShowMenu($"Admin Dashboard - {_session.CurrentUser!.FirstName}", options);
 
             switch (choice)
             {
@@ -52,11 +52,11 @@ public class AdminView
         while (true)
         {
             var options = new List<string> { "Manage Students", "Manage Professors", "Back" };
-            int choice = MenuHandler.ShowMenu("User Management", options);
+            var choice = MenuHandler.ShowMenu("User Management", options);
 
             if (choice == -1 || choice == 2) return;
 
-            string role = choice == 0 ? "Student" : "Professor";
+            var role = choice == 0 ? "Student" : "Professor";
             await ManageUsersByRoleAsync(role);
         }
     }
@@ -67,7 +67,7 @@ public class AdminView
         if (!result.Succeeded) return;
 
         var users = result.Data!.Where(u => u.Role == role).ToList();
-        
+
         if (!users.Any())
         {
             Console.WriteLine($"No {role}s found.");
@@ -80,19 +80,19 @@ public class AdminView
             var options = users.Select(u => $"{u.FirstName} {u.LastName} ({u.Email})").ToList();
             options.Add("Back");
 
-            int choice = MenuHandler.ShowMenu($"Select {role}", options);
+            var choice = MenuHandler.ShowMenu($"Select {role}", options);
             if (choice == -1 || choice == options.Count - 1) return;
 
             await ManageSingleUserAsync(users[choice]);
             // Refresh list
-            return; 
+            return;
         }
     }
 
     private async Task ManageSingleUserAsync(UserDto user)
     {
         var options = new List<string> { "Delete User", "Edit Email", "Change Role", "Back" };
-        int choice = MenuHandler.ShowMenu($"Manage {user.FirstName} {user.LastName}", options);
+        var choice = MenuHandler.ShowMenu($"Manage {user.FirstName} {user.LastName}", options);
 
         switch (choice)
         {
@@ -115,20 +115,24 @@ public class AdminView
         if (Console.ReadKey().Key != ConsoleKey.Y) return;
 
         var result = await _userService.DeleteUserAsync(userId);
-        if (result.Succeeded) Console.WriteLine("\nUser deleted.");
+        if (result.Succeeded)
+        {
+            Console.WriteLine("\nUser deleted.");
+        }
         else
         {
             Console.WriteLine($"\nFailed: {string.Join(", ", result.Errors)}");
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
         }
+
         Thread.Sleep(1000);
     }
 
     private async Task EditEmailAsync(Guid userId)
     {
-        string newEmail = InputReader.ReadString("New Email", 
-            s => Regex.IsMatch(s, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"), 
+        var newEmail = InputReader.ReadString("New Email",
+            s => Regex.IsMatch(s, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"),
             "Invalid email format.");
 
         var result = await _userService.UpdateUserEmailAsync(userId, newEmail);
@@ -140,18 +144,22 @@ public class AdminView
     private async Task ChangeRoleAsync(UserDto user)
     {
         Console.Clear();
-        string newRole = user.Role == "Student" ? "Professor" : "Student";
+        var newRole = user.Role == "Student" ? "Professor" : "Student";
         Console.WriteLine($"Change role to {newRole}? (y/n)");
         if (Console.ReadKey().Key != ConsoleKey.Y) return;
 
         var result = await _userService.ChangeUserRoleAsync(user.Id);
-        if (result.Succeeded) Console.WriteLine("\nRole changed.");
+        if (result.Succeeded)
+        {
+            Console.WriteLine("\nRole changed.");
+        }
         else
         {
             Console.WriteLine($"\nFailed: {string.Join(", ", result.Errors)}");
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
         }
+
         Thread.Sleep(1000);
     }
 
@@ -160,7 +168,7 @@ public class AdminView
         while (true)
         {
             var options = new List<string> { "Today", "This Month", "Total", "Back" };
-            int choice = MenuHandler.ShowMenu("Statistics", options);
+            var choice = MenuHandler.ShowMenu("Statistics", options);
 
             Result<StatisticsDto> result;
             switch (choice)
@@ -192,25 +200,16 @@ public class AdminView
         Console.Clear();
         Console.WriteLine("STATISTICS");
         Console.WriteLine(new string('-', 20));
-        
+
         Console.WriteLine("Users by Role:");
-        foreach (var kvp in stats.UsersByRole)
-        {
-            Console.WriteLine($"  {kvp.Key}: {kvp.Value}");
-        }
+        foreach (var kvp in stats.UsersByRole) Console.WriteLine($"  {kvp.Key}: {kvp.Value}");
 
         Console.WriteLine($"Total Courses: {stats.TotalCourses}");
 
         Console.WriteLine("\nTop 3 Courses (Students):");
-        foreach (var c in stats.TopCourses)
-        {
-            Console.WriteLine($"  {c.Title}: {c.StudentCount}");
-        }
+        foreach (var c in stats.TopCourses) Console.WriteLine($"  {c.Title}: {c.StudentCount}");
 
         Console.WriteLine("\nTop 3 Users (Messages Sent):");
-        foreach (var u in stats.TopUsers)
-        {
-            Console.WriteLine($"  {u.Name}: {u.MessageCount}");
-        }
+        foreach (var u in stats.TopUsers) Console.WriteLine($"  {u.Name}: {u.MessageCount}");
     }
 }

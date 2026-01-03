@@ -13,10 +13,10 @@ public record MessageDto(Guid Id, string Content, string SenderName, Guid Sender
 public record ConversationDto(Guid UserId, string UserName, DateTime LastMessageAt);
 
 public record CourseDetailsDto(
-    Guid Id, 
-    string Title, 
-    string Description, 
-    List<NotificationDto> Notifications, 
+    Guid Id,
+    string Title,
+    string Description,
+    List<NotificationDto> Notifications,
     List<MaterialDto> Materials,
     List<UserDto> Students
 );
@@ -29,4 +29,5 @@ public record StatisticsDto(
 );
 
 public record CourseStatDto(string Title, int StudentCount);
+
 public record UserStatDto(string Name, int MessageCount);

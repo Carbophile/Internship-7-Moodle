@@ -3,7 +3,6 @@ using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Entities;
-using Domain.Entities.Abstract;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
@@ -22,12 +21,9 @@ public class AuthService : IAuthService
         var user = await _context.Users
             .FirstOrDefaultAsync(u => u.Email == email);
 
-        if (user == null || user.Password != password)
-        {
-            return Result<UserDto>.Failure("Invalid email or password.");
-        }
+        if (user == null || user.Password != password) return Result<UserDto>.Failure("Invalid email or password.");
 
-        string role = user switch
+        var role = user switch
         {
             Student => "Student",
             Professor => "Professor",
@@ -41,9 +37,7 @@ public class AuthService : IAuthService
     public async Task<Result<UserDto>> RegisterAsync(string firstName, string lastName, string email, string password)
     {
         if (await _context.Users.AnyAsync(u => u.Email == email))
-        {
             return Result<UserDto>.Failure("Email is already in use.");
-        }
 
         try
         {
@@ -51,11 +45,12 @@ public class AuthService : IAuthService
             _context.Students.Add(student);
             await _context.SaveChangesAsync(CancellationToken.None);
 
-            return Result<UserDto>.Success(new UserDto(student.Id, student.FirstName, student.LastName, student.Email, "Student"));
+            return Result<UserDto>.Success(new UserDto(student.Id, student.FirstName, student.LastName, student.Email,
+                "Student"));
         }
         catch (Exception ex)
         {
-             return Result<UserDto>.Failure(ex.Message); // Validation messages are already user-friendly usually
+            return Result<UserDto>.Failure(ex.Message); // Validation messages are already user-friendly usually
         }
     }
 }

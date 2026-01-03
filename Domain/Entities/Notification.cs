@@ -15,7 +15,9 @@ public class Notification : Entity
         Course = course;
     }
 
-    protected Notification() { }
+    protected Notification()
+    {
+    }
 
     public string Title
     {

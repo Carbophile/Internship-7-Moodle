@@ -9,14 +9,13 @@ public static class MenuHandler
         Console.WriteLine(new string('-', title.Length));
         Console.WriteLine();
 
-        int selectedIndex = 0;
+        var selectedIndex = 0;
         ConsoleKey key;
 
         do
         {
             var top = Console.CursorTop;
-            for (int i = 0; i < options.Count; i++)
-            {
+            for (var i = 0; i < options.Count; i++)
                 if (i == selectedIndex)
                 {
                     Console.BackgroundColor = ConsoleColor.Gray;
@@ -28,7 +27,7 @@ public static class MenuHandler
                     Console.ResetColor();
                     Console.WriteLine($"  {options[i]}");
                 }
-            }
+
             Console.ResetColor();
 
             key = Console.ReadKey(true).Key;

@@ -20,7 +20,9 @@ public class Course : Entity
         Professor = professor;
     }
 
-    protected Course() { }
+    protected Course()
+    {
+    }
 
     public string Title
     {

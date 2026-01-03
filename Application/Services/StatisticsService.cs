@@ -33,12 +33,12 @@ public class StatisticsService : IStatisticsService
 
     public async Task<Result<StatisticsDto>> GetTotalStatisticsAsync()
     {
-        return await GetStatisticsInternal(DateTime.SpecifyKind(DateTime.MinValue, DateTimeKind.Utc), DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc));
+        return await GetStatisticsInternal(DateTime.SpecifyKind(DateTime.MinValue, DateTimeKind.Utc),
+            DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc));
     }
 
     private async Task<Result<StatisticsDto>> GetStatisticsInternal(DateTime from, DateTime to)
     {
-        
         var users = await _context.Users
             .Where(u => u.CreatedOn >= from && u.CreatedOn < to)
             .ToListAsync();
@@ -50,15 +50,11 @@ public class StatisticsService : IStatisticsService
             { "Admin", users.Count(u => u is Admin) }
         };
 
-        
+
         var totalCourses = await _context.Courses
             .CountAsync(c => c.CreatedOn >= from && c.CreatedOn < to);
 
-        
-        
-        
-        
-        
+
         var topCourses = await _context.Courses
             .Include(c => c.Students)
             .OrderByDescending(c => c.Students.Count)
@@ -66,7 +62,7 @@ public class StatisticsService : IStatisticsService
             .Select(c => new CourseStatDto(c.Title, c.Students.Count))
             .ToListAsync();
 
-        
+
         var topUsers = await _context.Messages
             .Where(m => m.CreatedOn >= from && m.CreatedOn < to)
             .GroupBy(m => m.Sender)

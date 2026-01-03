@@ -20,7 +20,7 @@ public class AuthView
         while (!_session.IsLoggedIn)
         {
             var options = new List<string> { "Login", "Register", "Exit" };
-            int choice = MenuHandler.ShowMenu("Welcome to Internship Moodle", options);
+            var choice = MenuHandler.ShowMenu("Welcome to Internship Moodle", options);
 
             switch (choice)
             {
@@ -42,8 +42,8 @@ public class AuthView
     {
         Console.Clear();
         Console.WriteLine("Login");
-        string email = InputReader.ReadString("Email");
-        string password = InputReader.ReadPassword("Password");
+        var email = InputReader.ReadString("Email");
+        var password = InputReader.ReadPassword("Password");
 
         var result = await _authService.LoginAsync(email, password);
 
@@ -68,18 +68,18 @@ public class AuthView
         Console.Clear();
         Console.WriteLine("Register");
 
-        string email = InputReader.ReadString("Email", 
-            s => Regex.IsMatch(s, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"), 
+        var email = InputReader.ReadString("Email",
+            s => Regex.IsMatch(s, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"),
             "Invalid email format (example@domain.com)");
 
-        string firstName = InputReader.ReadString("First Name");
-        string lastName = InputReader.ReadString("Last Name");
-        
+        var firstName = InputReader.ReadString("First Name");
+        var lastName = InputReader.ReadString("Last Name");
+
         string password;
         while (true)
         {
             password = InputReader.ReadPassword("Password");
-            string confirm = InputReader.ReadPassword("Confirm Password");
+            var confirm = InputReader.ReadPassword("Confirm Password");
             if (password == confirm) break;
             Console.WriteLine("Passwords do not match. Try again.");
         }
@@ -104,10 +104,10 @@ public class AuthView
 
     private bool DoCaptcha()
     {
-        string captcha = GenerateCaptcha();
+        var captcha = GenerateCaptcha();
         Console.WriteLine($"CAPTCHA: {captcha}");
-        string input = InputReader.ReadString("Enter CAPTCHA");
-        
+        var input = InputReader.ReadString("Enter CAPTCHA");
+
         if (input == captcha) return true;
 
         Console.ForegroundColor = ConsoleColor.Red;
@@ -125,7 +125,7 @@ public class AuthView
         {
             var result = new string(Enumerable.Repeat(chars, 6)
                 .Select(s => s[random.Next(s.Length)]).ToArray());
-            
+
             if (result.Any(char.IsLetter) && result.Any(char.IsDigit))
                 return result;
         }

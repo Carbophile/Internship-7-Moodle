@@ -10,7 +10,7 @@ public abstract class Entity
     }
 
     public Guid Id { get; private init; }
-    public DateTime CreatedOn { get; private set; }
+    public DateTime CreatedOn { get; }
     public DateTime LastModified { get; private set; }
 
     protected void UpdateLastModified()

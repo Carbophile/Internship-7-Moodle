@@ -20,7 +20,7 @@ public class ChatView
         while (true)
         {
             var options = new List<string> { "New Message", "My Conversations", "Back" };
-            int choice = MenuHandler.ShowMenu("Private Chat", options);
+            var choice = MenuHandler.ShowMenu("Private Chat", options);
 
             switch (choice)
             {
@@ -58,7 +58,7 @@ public class ChatView
         var userOptions = users.Select(u => $"{u.FirstName} {u.LastName} ({u.Role})").ToList();
         userOptions.Add("Back");
 
-        int choice = MenuHandler.ShowMenu("Select User", userOptions);
+        var choice = MenuHandler.ShowMenu("Select User", userOptions);
         if (choice == -1 || choice == userOptions.Count - 1) return;
 
         await ShowChatScreenAsync(users[choice]);
@@ -85,12 +85,12 @@ public class ChatView
         var options = conversations.Select(c => $"{c.UserName} (Last: {c.LastMessageAt})").ToList();
         options.Add("Back");
 
-        int choice = MenuHandler.ShowMenu("My Conversations", options);
+        var choice = MenuHandler.ShowMenu("My Conversations", options);
         if (choice == -1 || choice == options.Count - 1) return;
 
         var selectedConv = conversations[choice];
-        
-        var targetUser = new UserDto(selectedConv.UserId, selectedConv.UserName, "", "", ""); 
+
+        var targetUser = new UserDto(selectedConv.UserId, selectedConv.UserName, "", "", "");
         await ShowChatScreenAsync(targetUser);
     }
 
@@ -104,17 +104,13 @@ public class ChatView
 
             var messagesResult = await _chatService.GetMessagesAsync(_session.CurrentUser!.Id, targetUser.Id);
             if (messagesResult.Succeeded)
-            {
                 foreach (var msg in messagesResult.Data!)
-                {
                     Console.WriteLine($"[{msg.CreatedAt:HH:mm}] {msg.SenderName}: {msg.Content}");
-                }
-            }
 
             Console.WriteLine(new string('-', 30));
             Console.WriteLine("Type message (or /exit to return):");
             Console.Write("> ");
-            string? input = Console.ReadLine();
+            var input = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(input)) continue;
             if (input == "/exit") return;

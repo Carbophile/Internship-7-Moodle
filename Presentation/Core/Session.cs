@@ -6,6 +6,8 @@ public class Session
 {
     public UserDto? CurrentUser { get; private set; }
 
+    public bool IsLoggedIn => CurrentUser != null;
+
     public void Login(UserDto user)
     {
         CurrentUser = user;
@@ -15,6 +17,4 @@ public class Session
     {
         CurrentUser = null;
     }
-
-    public bool IsLoggedIn => CurrentUser != null;
 }

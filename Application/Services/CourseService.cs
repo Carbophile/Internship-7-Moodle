@@ -23,10 +23,7 @@ public class CourseService : ICourseService
             .ThenInclude(c => c.Professor)
             .FirstOrDefaultAsync(s => s.Id == studentId);
 
-        if (student == null)
-        {
-            return Result<List<CourseDto>>.Failure("Student not found.");
-        }
+        if (student == null) return Result<List<CourseDto>>.Failure("Student not found.");
 
         var courses = student.EnrolledCourses
             .Select(c => new CourseDto(c.Id, c.Title, c.Description, $"{c.Professor.FirstName} {c.Professor.LastName}"))
@@ -41,10 +38,7 @@ public class CourseService : ICourseService
             .Include(p => p.TeachingCourses)
             .FirstOrDefaultAsync(p => p.Id == professorId);
 
-        if (professor == null)
-        {
-            return Result<List<CourseDto>>.Failure("Professor not found.");
-        }
+        if (professor == null) return Result<List<CourseDto>>.Failure("Professor not found.");
 
         var courses = professor.TeachingCourses
             .Select(c => new CourseDto(c.Id, c.Title, c.Description, $"{professor.FirstName} {professor.LastName}"))
@@ -62,14 +56,12 @@ public class CourseService : ICourseService
             .Include(c => c.Professor)
             .FirstOrDefaultAsync(c => c.Id == courseId);
 
-        if (course == null)
-        {
-            return Result<CourseDetailsDto>.Failure("Course not found.");
-        }
+        if (course == null) return Result<CourseDetailsDto>.Failure("Course not found.");
 
         var notifications = course.Notifications
-            .OrderByDescending(n => n.CreatedOn) 
-            .Select(n => new NotificationDto(n.Id, n.Title, n.Text, n.CreatedOn, $"{course.Professor.FirstName} {course.Professor.LastName}"))
+            .OrderByDescending(n => n.CreatedOn)
+            .Select(n => new NotificationDto(n.Id, n.Title, n.Text, n.CreatedOn,
+                $"{course.Professor.FirstName} {course.Professor.LastName}"))
             .ToList();
 
         var materials = course.Material
@@ -106,10 +98,7 @@ public class CourseService : ICourseService
         if (student == null)
             return Result.Failure("Student not found.");
 
-        if (course.Students.Any(s => s.Id == studentId))
-        {
-            return Result.Failure("Student is already enrolled.");
-        }
+        if (course.Students.Any(s => s.Id == studentId)) return Result.Failure("Student is already enrolled.");
 
         course.Students.Add(student);
         await _context.SaveChangesAsync(CancellationToken.None);
@@ -122,16 +111,13 @@ public class CourseService : ICourseService
         var course = await _context.Courses
             .Include(c => c.Professor)
             .FirstOrDefaultAsync(c => c.Id == courseId);
-            
+
         if (course == null) return Result.Failure("Course not found.");
 
-        if (course.Professor.Id != professorId)
-        {
-             return Result.Failure("You are not the professor of this course.");
-        }
+        if (course.Professor.Id != professorId) return Result.Failure("You are not the professor of this course.");
 
-        
-        try 
+
+        try
         {
             var notification = new Notification(title, text, course);
             _context.Notifications.Add(notification);

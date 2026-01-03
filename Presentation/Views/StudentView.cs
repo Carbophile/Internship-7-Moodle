@@ -5,8 +5,8 @@ namespace Presentation.Views;
 
 public class StudentView
 {
-    private readonly ICourseService _courseService;
     private readonly ChatView _chatView;
+    private readonly ICourseService _courseService;
     private readonly Session _session;
 
     public StudentView(ICourseService courseService, ChatView chatView, Session session)
@@ -21,7 +21,7 @@ public class StudentView
         while (_session.IsLoggedIn)
         {
             var options = new List<string> { "My Courses", "Private Chat", "Logout" };
-            int choice = MenuHandler.ShowMenu($"Student Dashboard - {_session.CurrentUser!.FirstName}", options);
+            var choice = MenuHandler.ShowMenu($"Student Dashboard - {_session.CurrentUser!.FirstName}", options);
 
             switch (choice)
             {
@@ -62,7 +62,7 @@ public class StudentView
             var options = courses.Select(c => c.Title).ToList();
             options.Add("Back");
 
-            int choice = MenuHandler.ShowMenu("My Courses", options);
+            var choice = MenuHandler.ShowMenu("My Courses", options);
             if (choice == -1 || choice == options.Count - 1) return;
 
             await ShowCourseDetailsAsync(courses[choice].Id);
@@ -99,10 +99,7 @@ public class StudentView
 
             Console.WriteLine("MATERIALS:");
             if (!course.Materials.Any()) Console.WriteLine("No materials.");
-            foreach (var m in course.Materials)
-            {
-                Console.WriteLine($"[{m.CreatedAt}] {m.Name} ({m.Url})");
-            }
+            foreach (var m in course.Materials) Console.WriteLine($"[{m.CreatedAt}] {m.Name} ({m.Url})");
 
             Console.WriteLine(new string('-', 30));
             Console.WriteLine("Press any key to go back...");

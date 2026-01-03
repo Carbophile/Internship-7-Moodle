@@ -29,12 +29,12 @@ public class Result
 
 public class Result<T> : Result
 {
-    public T? Data { get; init; }
-
     private Result(bool succeeded, T? data, IEnumerable<string> errors) : base(succeeded, errors)
     {
         Data = data;
     }
+
+    public T? Data { get; init; }
 
     public static Result<T> Success(T data)
     {
@@ -45,7 +45,7 @@ public class Result<T> : Result
     {
         return new Result<T>(false, default, errors);
     }
-    
+
     public new static Result<T> Failure(string error)
     {
         return new Result<T>(false, default, new[] { error });

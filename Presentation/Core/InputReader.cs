@@ -2,17 +2,15 @@ namespace Presentation.Core;
 
 public static class InputReader
 {
-    public static string ReadString(string prompt, Func<string, bool>? validator = null, string errorMessage = "Invalid input.")
+    public static string ReadString(string prompt, Func<string, bool>? validator = null,
+        string errorMessage = "Invalid input.")
     {
         while (true)
         {
             Console.Write($"{prompt}: ");
-            string? input = Console.ReadLine();
+            var input = Console.ReadLine();
 
-            if (!string.IsNullOrWhiteSpace(input) && (validator == null || validator(input)))
-            {
-                return input;
-            }
+            if (!string.IsNullOrWhiteSpace(input) && (validator == null || validator(input))) return input;
 
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine(errorMessage);
@@ -23,7 +21,7 @@ public static class InputReader
     public static string ReadPassword(string prompt)
     {
         Console.Write($"{prompt}: ");
-        string password = "";
+        var password = "";
         while (true)
         {
             var key = Console.ReadKey(true);
@@ -32,7 +30,7 @@ public static class InputReader
             {
                 if (password.Length > 0)
                 {
-                    password = password[0..^1];
+                    password = password[..^1];
                     Console.Write("\b \b");
                 }
             }
@@ -42,6 +40,7 @@ public static class InputReader
                 Console.Write("*");
             }
         }
+
         Console.WriteLine();
         return password;
     }

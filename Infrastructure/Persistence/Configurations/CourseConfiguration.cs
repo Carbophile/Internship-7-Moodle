@@ -21,22 +21,22 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
             ));
 
         builder.HasData(new
-        {
-            Id = SeedIds.Course1Id,
-            Title = "Introduction to Programming",
-            Description = "Basic concepts of C#",
-            ProfessorId = SeedIds.Professor1Id,
-            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
-            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
-        },
-        new
-        {
-            Id = SeedIds.Course2Id,
-            Title = "Database Systems",
-            Description = "PostgreSQL and EF Core",
-            ProfessorId = SeedIds.Professor2Id,
-            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
-            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
-        });
+            {
+                Id = SeedIds.Course1Id,
+                Title = "Introduction to Programming",
+                Description = "Basic concepts of C#",
+                ProfessorId = SeedIds.Professor1Id,
+                CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+                LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = SeedIds.Course2Id,
+                Title = "Database Systems",
+                Description = "PostgreSQL and EF Core",
+                ProfessorId = SeedIds.Professor2Id,
+                CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+                LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
+            });
     }
 }

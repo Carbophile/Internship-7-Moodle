@@ -3,7 +3,6 @@ using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Entities;
-using Domain.Entities.Abstract;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
@@ -19,14 +18,13 @@ public class ChatService : IChatService
 
     public async Task<Result<List<ConversationDto>>> GetConversationsAsync(Guid userId)
     {
-        
         var messages = await _context.Messages
             .Include(m => m.Sender)
             .Include(m => m.Receiver)
             .Where(m => m.Sender.Id == userId || m.Receiver.Id == userId)
             .ToListAsync();
 
-        
+
         var conversations = messages
             .GroupBy(m => m.Sender.Id == userId ? m.Receiver : m.Sender)
             .Select(g => new ConversationDto(
@@ -82,33 +80,26 @@ public class ChatService : IChatService
 
     public async Task<Result<List<UserDto>>> GetAvailableUsersForChatAsync(Guid userId)
     {
-        
         var chattedUserIds = await _context.Messages
             .Where(m => m.Sender.Id == userId || m.Receiver.Id == userId)
             .Select(m => m.Sender.Id == userId ? m.Receiver.Id : m.Sender.Id)
             .Distinct()
             .ToListAsync();
 
-        
+
         var users = await _context.Users
             .Where(u => u.Id != userId && !chattedUserIds.Contains(u.Id))
-            .Select(u => new UserDto(u.Id, u.FirstName, u.LastName, u.Email, "User")) 
-            
-            
-            
+            .Select(u => new UserDto(u.Id, u.FirstName, u.LastName, u.Email, "User"))
             .ToListAsync();
-            
-        
-        
-        
-        
+
+
         var availableUsers = await _context.Users
             .Where(u => u.Id != userId && !chattedUserIds.Contains(u.Id))
             .ToListAsync();
 
         var dtos = availableUsers.Select(u =>
         {
-            string role = u switch
+            var role = u switch
             {
                 Student => "Student",
                 Professor => "Professor",

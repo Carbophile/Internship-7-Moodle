@@ -15,7 +15,7 @@ builder.Logging.ClearProviders();
 
 builder.Configuration
     .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+    .AddJsonFile("appsettings.json", false, true);
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -27,12 +27,12 @@ builder.Services.AddTransient<ProfessorView>();
 builder.Services.AddTransient<AdminView>();
 builder.Services.AddTransient<ChatView>();
 
-using IHost host = builder.Build();
+using var host = builder.Build();
 
 using (var scope = host.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    try 
+    try
     {
         var context = services.GetRequiredService<ApplicationDbContext>();
         context.Database.Migrate();
@@ -48,13 +48,9 @@ var authView = host.Services.GetRequiredService<AuthView>();
 
 while (true)
 {
-    if (!session.IsLoggedIn)
-    {
-        await authView.ShowAsync();
-    }
+    if (!session.IsLoggedIn) await authView.ShowAsync();
 
     if (session.IsLoggedIn)
-    {
         switch (session.CurrentUser!.Role)
         {
             case "Student":
@@ -71,5 +67,4 @@ while (true)
                 session.Logout();
                 break;
         }
-    }
 }
