@@ -14,6 +14,8 @@ public class Message : Entity
         Receiver = receiver;
     }
 
+    protected Message() { }
+
     public string Content
     {
         get;

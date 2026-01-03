@@ -15,6 +15,8 @@ public class Material : Entity
         Course = course;
     }
 
+    protected Material() { }
+
     public string Name
     {
         get;

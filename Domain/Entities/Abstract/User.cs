@@ -21,6 +21,8 @@ public abstract class User : Entity
         Password = password;
     }
 
+    protected User() { }
+
     public string FirstName
     {
         get;
