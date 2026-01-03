@@ -37,28 +37,26 @@ public class UserService : IUserService
 
     public async Task<Result> DeleteUserAsync(Guid userId)
     {
-        var user = await _context.Users.FindAsync(userId);
-        if (user == null) return Result.Failure("User not found.");
-
-        
-        var messages = await _context.Messages
-            .Where(m => m.Sender.Id == userId || m.Receiver.Id == userId)
-            .ToListAsync();
-        
-        _context.Messages.RemoveRange(messages);
-
-        
-        
-        
-        if (user is Student student)
+        try
         {
-            
-        }
-        
-        _context.Users.Remove(user);
-        await _context.SaveChangesAsync(CancellationToken.None);
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null) return Result.Failure("User not found.");
 
-        return Result.Success();
+            var messages = await _context.Messages
+                .Where(m => m.Sender.Id == userId || m.Receiver.Id == userId)
+                .ToListAsync();
+            
+            _context.Messages.RemoveRange(messages);
+
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync(CancellationToken.None);
+
+            return Result.Success();
+        }
+        catch (DbUpdateException)
+        {
+            return Result.Failure("Cannot delete user because they are still assigned to courses or have other active dependencies.");
+        }
     }
 
     public async Task<Result> UpdateUserEmailAsync(Guid userId, string newEmail)
@@ -77,56 +75,56 @@ public class UserService : IUserService
             await _context.SaveChangesAsync(CancellationToken.None);
             return Result.Success();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            return Result.Failure(ex.Message);
+            return Result.Failure("An error occurred while updating the email address.");
         }
     }
 
     public async Task<Result> ChangeUserRoleAsync(Guid userId)
     {
-        var user = await _context.Users.FindAsync(userId);
-        if (user == null) return Result.Failure("User not found.");
-        
-        if (user is Admin) return Result.Failure("Cannot change role of Admin.");
-
-        
-        
-        
-        
-        User newUser;
-        if (user is Student)
+        try
         {
-            newUser = new Professor(user.FirstName, user.LastName, "temp_" + Guid.NewGuid() + user.Email, user.Password);
-        }
-        else if (user is Professor)
-        {
-            newUser = new Student(user.FirstName, user.LastName, "temp_" + Guid.NewGuid() + user.Email, user.Password);
-        }
-        else
-        {
-            return Result.Failure("Unknown role.");
-        }
-        
-        
-        _context.Users.Add(newUser);
-        await _context.SaveChangesAsync(CancellationToken.None);
+            var user = await _context.Users
+                .Include(u => u.SentMessages)
+                .Include(u => u.ReceivedMessages)
+                .FirstOrDefaultAsync(u => u.Id == userId);
+                
+            if (user == null) return Result.Failure("User not found.");
+            if (user is Admin) return Result.Failure("Cannot change role of Admin.");
 
-        
-        var sentMessages = await _context.Messages.Where(m => m.Sender.Id == user.Id).ToListAsync();
-        foreach (var msg in sentMessages) msg.Sender = newUser;
-        
-        var receivedMessages = await _context.Messages.Where(m => m.Receiver.Id == user.Id).ToListAsync();
-        foreach (var msg in receivedMessages) msg.Receiver = newUser;
-        
-        
-        _context.Users.Remove(user);
-        
-        
-        newUser.Email = user.Email;
+            User newUser;
+            if (user is Student)
+            {
+                newUser = new Professor(user.FirstName, user.LastName, user.Email, user.Password);
+            }
+            else if (user is Professor)
+            {
+                newUser = new Student(user.FirstName, user.LastName, user.Email, user.Password);
+            }
+            else
+            {
+                return Result.Failure("Unknown role.");
+            }
+            
+            _context.Users.Add(newUser);
 
-        await _context.SaveChangesAsync(CancellationToken.None);
-        
-        return Result.Success();
+            foreach (var msg in user.SentMessages.ToList()) msg.Sender = newUser;
+            foreach (var msg in user.ReceivedMessages.ToList()) msg.Receiver = newUser;
+            
+            _context.Users.Remove(user);
+
+            await _context.SaveChangesAsync(CancellationToken.None);
+            
+            return Result.Success();
+        }
+        catch (DbUpdateException)
+        {
+            return Result.Failure("Cannot change user role because they are currently assigned to courses as a professor. Please reassign the courses first.");
+        }
+        catch (Exception)
+        {
+            return Result.Failure("An unexpected error occurred while changing the user role.");
+        }
     }
 }

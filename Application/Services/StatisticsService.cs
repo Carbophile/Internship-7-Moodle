@@ -26,14 +26,14 @@ public class StatisticsService : IStatisticsService
     public async Task<Result<StatisticsDto>> GetMonthlyStatisticsAsync()
     {
         var today = DateTime.UtcNow.Date;
-        var startOfMonth = new DateTime(today.Year, today.Month, 1);
+        var startOfMonth = new DateTime(today.Year, today.Month, 1, 0, 0, 0, DateTimeKind.Utc);
         var startOfNextMonth = startOfMonth.AddMonths(1);
         return await GetStatisticsInternal(startOfMonth, startOfNextMonth);
     }
 
     public async Task<Result<StatisticsDto>> GetTotalStatisticsAsync()
     {
-        return await GetStatisticsInternal(DateTime.MinValue, DateTime.MaxValue);
+        return await GetStatisticsInternal(DateTime.SpecifyKind(DateTime.MinValue, DateTimeKind.Utc), DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc));
     }
 
     private async Task<Result<StatisticsDto>> GetStatisticsInternal(DateTime from, DateTime to)

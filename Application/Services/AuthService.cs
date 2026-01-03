@@ -55,8 +55,7 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
-             // Domain validation exceptions might occur here if not handled by Presentation
-             return Result<UserDto>.Failure(ex.Message);
+             return Result<UserDto>.Failure(ex.Message); // Validation messages are already user-friendly usually
         }
     }
 }

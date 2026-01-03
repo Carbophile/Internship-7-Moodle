@@ -138,9 +138,9 @@ public class CourseService : ICourseService
             await _context.SaveChangesAsync(CancellationToken.None);
             return Result.Success();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            return Result.Failure(ex.Message);
+            return Result.Failure("An error occurred while saving the changes.");
         }
     }
 
@@ -156,9 +156,9 @@ public class CourseService : ICourseService
             await _context.SaveChangesAsync(CancellationToken.None);
             return Result.Success();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            return Result.Failure(ex.Message);
+            return Result.Failure("An error occurred while saving the changes.");
         }
     }
 }
