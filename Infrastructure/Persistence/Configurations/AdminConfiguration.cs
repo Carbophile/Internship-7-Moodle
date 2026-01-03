@@ -14,9 +14,9 @@ public class AdminConfiguration : IEntityTypeConfiguration<Admin>
             FirstName = "Admin",
             LastName = "System",
             Email = "admin@moodle.com",
-            Password = "password",
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            Password = "Password123",
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         });
     }
 }

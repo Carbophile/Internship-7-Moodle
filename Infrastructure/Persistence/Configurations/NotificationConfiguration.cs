@@ -14,8 +14,8 @@ public class NotificationConfiguration : IEntityTypeConfiguration<Notification>
             Title = "Welcome!",
             Text = "Welcome to the course.",
             CourseId = SeedIds.Course1Id,
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         });
     }
 }

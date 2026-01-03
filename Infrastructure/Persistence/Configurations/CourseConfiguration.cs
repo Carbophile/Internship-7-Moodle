@@ -26,8 +26,8 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
             Title = "Introduction to Programming",
             Description = "Basic concepts of C#",
             ProfessorId = SeedIds.Professor1Id,
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         },
         new
         {
@@ -35,8 +35,8 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
             Title = "Database Systems",
             Description = "PostgreSQL and EF Core",
             ProfessorId = SeedIds.Professor2Id,
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         });
     }
 }

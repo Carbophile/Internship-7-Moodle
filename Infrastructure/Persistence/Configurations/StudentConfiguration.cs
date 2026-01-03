@@ -14,9 +14,9 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
             FirstName = "Ana",
             LastName = "Anić",
             Email = "ana.anic@student.moodle.com",
-            Password = "password",
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            Password = "Password123",
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         },
         new
         {
@@ -24,9 +24,9 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
             FirstName = "Pero",
             LastName = "Perić",
             Email = "pero.peric@student.moodle.com",
-            Password = "password",
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            Password = "Password123",
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         },
         new
         {
@@ -34,9 +34,9 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
             FirstName = "Marko",
             LastName = "Markić",
             Email = "marko.markic@student.moodle.com",
-            Password = "password",
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            Password = "Password123",
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         });
     }
 }

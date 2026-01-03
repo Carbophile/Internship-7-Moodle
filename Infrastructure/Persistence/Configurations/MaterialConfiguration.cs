@@ -14,8 +14,8 @@ public class MaterialConfiguration : IEntityTypeConfiguration<Material>
             Name = "Intro Slides",
             Url = "https://moodle.com/intro.pdf",
             CourseId = SeedIds.Course1Id,
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         },
         new
         {
@@ -23,8 +23,8 @@ public class MaterialConfiguration : IEntityTypeConfiguration<Material>
             Name = "Setup Guide",
             Url = "https://moodle.com/setup.pdf",
             CourseId = SeedIds.Course1Id,
-            CreatedOn = DateTime.UtcNow,
-            LastModified = DateTime.UtcNow
+            CreatedOn = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+            LastModified = new DateTime(2026, 1, 3, 0, 0, 0, DateTimeKind.Utc)
         });
     }
 }
